@@ -1,6 +1,6 @@
 let username = "";
-while (!username) {
-  username = prompt("Enter your name:");
+while (!username.trim()) {
+  username = prompt("Enter your name:").trim();
 }
 
 const chatBox = document.getElementById("chat");
@@ -16,9 +16,16 @@ socket.addEventListener("message", (event) => {
   addMessage(event.data, false);
 });
 
+msgInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
 function sendMessage() {
   const message = msgInput.value.trim();
-  if (message) {
+  if (message !== "") {
     socket.send(message);
     addMessage(`${username}: ${message}`, true);
     msgInput.value = "";
@@ -26,18 +33,15 @@ function sendMessage() {
   }
 }
 
-msgInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") sendMessage();
-});
-
 function addMessage(message, isOwn = false) {
   const div = document.createElement("div");
   div.className = "message" + (isOwn ? " you" : "");
-  const timestamp = new Date().toLocaleTimeString();
+  const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   if (message.includes(":")) {
-    const [user, ...rest] = message.split(":");
-    const msgContent = rest.join(":");
+    const splitIndex = message.indexOf(":");
+    const user = message.substring(0, splitIndex);
+    const msgContent = message.substring(splitIndex + 1).trim();
     div.innerHTML = `[${timestamp}] <span class="username">${user}</span><span class="content">: ${msgContent}</span>`;
   } else {
     div.innerHTML = `[${timestamp}] <span class="content">${message}</span>`;
