@@ -18,11 +18,11 @@ wss.on('connection', (ws) => {
   chatHistory.forEach(msg => ws.send(msg));
 
   ws.on('message', (msg) => {
-    const message = msg.toString();  // Convert Buffer to string
+    const message = msg.toString();
 
     if (message.startsWith("SETNAME:")) {
       ws.username = message.split("SETNAME:")[1];
-      const joinMsg = `${ws.username} joined the chat.`;
+      const joinMsg = `✅ ${ws.username} joined the chat.`;
       chatHistory.push(joinMsg);
       broadcast(joinMsg);
     } else {
@@ -33,7 +33,7 @@ wss.on('connection', (ws) => {
   });
 
   ws.on('close', () => {
-    const leaveMsg = `${ws.username} left the chat.`;
+    const leaveMsg = `⚠️ ${ws.username} left the chat.`;
     chatHistory.push(leaveMsg);
     broadcast(leaveMsg);
   });

@@ -2,16 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>WebSocket Chat</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💬 Happy Chat</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <h2>💬 WebSocket Chat</h2>
-  <div id="chat"></div>
-  <div id="input-container">
-    <input id="msg" type="text" placeholder="Type a message..." autocomplete="off" />
-    <button onclick="sendMessage()">Send</button>
+  <div class="chat-container">
+    <header>
+      <h2>💬 Happy Chat</h2>
+    </header>
+
+    <div id="chat"></div>
+
+    <div id="input-container">
+      <input id="msg" type="text" placeholder="Type a message..." autocomplete="off" />
+      <button onclick="sendMessage()">Send</button>
+    </div>
   </div>
 
   <script src="script.js"></script>
